@@ -41,13 +41,17 @@ class AIService:
 
         try:
             genai.configure(api_key=self._api_key)
-            # Create model handle lazily; method names differ across releases,
-            # so keep it flexible.
+            # Create model handle; use available model (gemini-pro deprecated)
             try:
-                self._client = genai.GenerativeModel('gemini-pro')
+                # Try newer models first
+                self._client = genai.GenerativeModel('gemini-1.5-flash')
             except Exception:
-                # Older/newer versions may expose a different API surface.
-                self._client = genai
+                try:
+                    # Fallback to other available model
+                    self._client = genai.GenerativeModel('gemini-1.5-pro')
+                except Exception:
+                    # Fallback to older model if available
+                    self._client = genai.GenerativeModel('gemini-pro')
         except Exception as e:
             raise Exception(f'Error initializing Gemini client: {e}')
 
