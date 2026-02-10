@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: bjfl-api
+    env: python
+    plan: free
+    repo: https://github.com/Aryaajaiswal/bhfl-api.git
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    envVars: []
